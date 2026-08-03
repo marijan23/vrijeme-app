@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: vrijeme-app
+
+spec:
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: vrijeme-app
+
+  template:
+    metadata:
+      labels:
+        app: vrijeme-app
+
+    spec:
+      containers:
+        - name: vrijeme-app
+          image: marijan13/vrijeme-app:latest
+
+          imagePullPolicy: Always
+
+          ports:
+            - containerPort: 80
