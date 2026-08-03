@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="hr">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Vrijeme App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(to right, #74ebd5, #9face6);
+            text-align: center;
+            margin-top: 80px;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 300px;
+            margin: auto;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            background: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        #result {
+            margin-top: 20px;
+        }
+
+        img {
+            width: 80px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>🌤️ Vrijeme</h2>
+
+        <input type="text" id="grad" placeholder="Unesi grad">
+        <br>
+        <button onclick="dohvatiVrijeme()">Prikaži</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
