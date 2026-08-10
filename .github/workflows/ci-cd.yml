@@ -52,3 +52,27 @@ jobs:
         run: |
           minikube status
           kubectl get nodes
+
+      - name: Primjena Kubernetes konfiguracije
+        shell: powershell
+        run: |
+          kubectl apply -f k8s/deployment.yaml
+          kubectl apply -f k8s/service.yaml
+
+      - name: Ažuriranje Docker slike
+        shell: powershell
+        run: |
+          $shortSha = $env:GITHUB_SHA.Substring(0,7)
+          kubectl set image deployment/vrijeme-app vrijeme-app=${{ secrets.DOCKERHUB_USERNAME }}/vrijeme-app:$shortSha
+
+      - name: Čekanje završetka implementacije
+        shell: powershell
+        run: |
+          kubectl rollout status deployment/vrijeme-app --timeout=120s
+
+      - name: Prikaz stanja Kubernetes objekata
+        shell: powershell
+        run: |
+          kubectl get deployments
+          kubectl get pods
+          kubectl get services
