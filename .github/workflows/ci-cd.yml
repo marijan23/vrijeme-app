@@ -37,3 +37,18 @@ jobs:
           tags: |
             ${{ secrets.DOCKERHUB_USERNAME }}/vrijeme-app:latest
             ${{ secrets.DOCKERHUB_USERNAME }}/vrijeme-app:${{ steps.vars.outputs.short_sha }}
+
+  deploy:
+    name: Deploy to Minikube
+    needs: build-and-push
+    runs-on: self-hosted
+
+    steps:
+      - name: Preuzimanje izvornog koda
+        uses: actions/checkout@v4
+
+      - name: Provjera Minikube klastera
+        shell: powershell
+        run: |
+          minikube status
+          kubectl get nodes
